@@ -846,6 +846,24 @@
 "date_basis": "dataset_weekly"
 },
 {
+"week": "2026-11-16",
+"gpu": "A100 80GB",
+"source": "GetDeploying",
+"kind": "market_low",
+"price": 0.605,
+"source_date": "2026-11-16",
+"date_basis": "dataset_weekly"
+},
+{
+"week": "2026-11-16",
+"gpu": "A100 80GB",
+"source": "GetDeploying",
+"kind": "market_median",
+"price": 2.0538,
+"source_date": "2026-11-16",
+"date_basis": "dataset_weekly"
+},
+{
 "week": "2026-11-23",
 "gpu": "B200",
 "source": "Lambda",
@@ -988,5 +1006,113 @@
 "price": 2.19,
 "source_date": "2026-11-26",
 "date_basis": "page_updated"
+},
+{
+"week": "2026-11-30",
+"gpu": "B200",
+"source": "Lambda",
+"kind": "list",
+"price": 7.79,
+"source_date": "2026-12-01",
+"date_basis": "collected_us_et"
+},
+{
+"week": "2026-11-30",
+"gpu": "H100",
+"source": "Lambda",
+"kind": "list",
+"price": 4.69,
+"source_date": "2026-12-01",
+"date_basis": "collected_us_et"
+},
+{
+"week": "2026-11-30",
+"gpu": "B200",
+"source": "CoreWeave",
+"kind": "list",
+"price": 14.38,
+"source_date": "2026-12-01",
+"date_basis": "collected_us_et"
+},
+{
+"week": "2026-11-30",
+"gpu": "H200",
+"source": "CoreWeave",
+"kind": "list",
+"price": 8.14,
+"source_date": "2026-12-01",
+"date_basis": "collected_us_et"
+},
+{
+"week": "2026-11-30",
+"gpu": "H100",
+"source": "CoreWeave",
+"kind": "list",
+"price": 8.07,
+"source_date": "2026-12-01",
+"date_basis": "collected_us_et"
+},
+{
+"week": "2026-11-30",
+"gpu": "A100 80GB",
+"source": "CoreWeave",
+"kind": "list",
+"price": 4.24,
+"source_date": "2026-12-01",
+"date_basis": "collected_us_et"
+},
+{
+"week": "2026-11-30",
+"gpu": "B200",
+"source": "GetDeploying",
+"kind": "market_low",
+"price": 2.99,
+"source_date": "2026-11-30",
+"date_basis": "dataset_weekly"
+},
+{
+"week": "2026-11-30",
+"gpu": "B200",
+"source": "GetDeploying",
+"kind": "market_median",
+"price": 8.1606,
+"source_date": "2026-11-30",
+"date_basis": "dataset_weekly"
+},
+{
+"week": "2026-11-30",
+"gpu": "H100",
+"source": "GetDeploying",
+"kind": "market_low",
+"price": 1.8,
+"source_date": "2026-11-30",
+"date_basis": "dataset_weekly"
+},
+{
+"week": "2026-11-30",
+"gpu": "H100",
+"source": "GetDeploying",
+"kind": "market_median",
+"price": 4.0781,
+"source_date": "2026-11-30",
+"date_basis": "dataset_weekly"
+},
+{
+"week": "2026-11-30",
+"gpu": "H200",
+"source": "GetDeploying",
+"kind": "market_low",
+"price": 2.75,
+"source_date": "2026-11-30",
+"date_basis": "dataset_weekly"
+},
+{
+"week": "2026-11-30",
+"gpu": "H200",
+"source": "GetDeploying",
+"kind": "market_median",
+"price": 5.0,
+"source_date": "2026-11-30",
+"date_basis": "dataset_weekly"
 }
 ]
