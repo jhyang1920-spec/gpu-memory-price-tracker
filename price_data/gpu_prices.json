@@ -1013,7 +1013,7 @@
 "source": "Lambda",
 "kind": "list",
 "price": 7.79,
-"source_date": "2026-12-04",
+"source_date": "2026-12-05",
 "date_basis": "collected_us_et"
 },
 {
@@ -1022,7 +1022,7 @@
 "source": "Lambda",
 "kind": "list",
 "price": 4.69,
-"source_date": "2026-12-04",
+"source_date": "2026-12-05",
 "date_basis": "collected_us_et"
 },
 {
@@ -1031,7 +1031,7 @@
 "source": "CoreWeave",
 "kind": "list",
 "price": 14.38,
-"source_date": "2026-12-04",
+"source_date": "2026-12-05",
 "date_basis": "collected_us_et"
 },
 {
@@ -1040,7 +1040,7 @@
 "source": "CoreWeave",
 "kind": "list",
 "price": 8.14,
-"source_date": "2026-12-04",
+"source_date": "2026-12-05",
 "date_basis": "collected_us_et"
 },
 {
@@ -1049,7 +1049,7 @@
 "source": "CoreWeave",
 "kind": "list",
 "price": 8.07,
-"source_date": "2026-12-04",
+"source_date": "2026-12-05",
 "date_basis": "collected_us_et"
 },
 {
@@ -1058,7 +1058,7 @@
 "source": "CoreWeave",
 "kind": "list",
 "price": 4.24,
-"source_date": "2026-12-04",
+"source_date": "2026-12-05",
 "date_basis": "collected_us_et"
 },
 {
@@ -1075,7 +1075,7 @@
 "gpu": "B200",
 "source": "GetDeploying",
 "kind": "market_median",
-"price": 8.16,
+"price": 8.075,
 "source_date": "2026-11-30",
 "date_basis": "dataset_weekly"
 },
@@ -1093,7 +1093,7 @@
 "gpu": "H100",
 "source": "GetDeploying",
 "kind": "market_median",
-"price": 4.0788,
+"price": 4.0784,
 "source_date": "2026-11-30",
 "date_basis": "dataset_weekly"
 },
@@ -1111,7 +1111,7 @@
 "gpu": "H200",
 "source": "GetDeploying",
 "kind": "market_median",
-"price": 4.79,
+"price": 4.895,
 "source_date": "2026-11-30",
 "date_basis": "dataset_weekly"
 },
