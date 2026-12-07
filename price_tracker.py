@@ -7,7 +7,10 @@ GPU 임대가 · 메모리 가격 수집기 (매일 실행)
     메모리(TrendForce): 표의 Last Update 날짜(대만 GMT+8 표기 그대로).
     GPU (모두 미국 동부시각 기준):
       RunPod        페이지의 "Updated <날짜>"
-      GetDeploying  (현재 수집 중단 — 시장값 없음)
+      GetDeploying  공개 주간 데이터셋(CC BY 4.0)의 시장 중간값·최저가
+      Ornn          무료 공개 API의 일별 지수(미국 동부 자정 확정). 매 실행 최근 3개월을 다시 받아 빈 날을 채운다
+      Silicon Data  지수 페이지의 'As of' 날짜 + 최신값, H100 네오클라우드는 최근 30일 일별 표
+      Compute Desk  지수 페이지의 'Last updated' 날짜 + 최신값(1년 약정 임대가)
       Lambda·CoreWeave  날짜 표시가 없어 수집 날짜. price_changed로 가격이 바뀐 날을 표시한다.
 - 값은 price_history.csv 한 파일에 날짜별로 쌓인다. 원자료가 갱신되지 않으면 같은 날짜 행이
   다시 쓰일 뿐 새 행이 생기지 않는다(매일 돌려도 중복 없음).
@@ -100,7 +103,7 @@ GPU_TARGETS = {
     ],
 }
 SOURCE_NAME = {GETDEPLOYING: "GetDeploying", LAMBDA: "Lambda", RUNPOD: "RunPod", COREWEAVE: "CoreWeave"}
-GPU_RANGE = {"B200": (1.0, 40.0), "H200": (0.8, 30.0), "H100": (0.3, 25.0), "A100 80GB": (0.2, 15.0)}
+GPU_RANGE = {"B300": (1.5, 50.0), "B200": (1.0, 40.0), "H200": (0.8, 30.0), "H100": (0.3, 25.0), "A100 80GB": (0.2, 15.0)}
 
 # 메모리: TrendForce
 TF = "https://www.trendforce.com/price/"
@@ -351,6 +354,113 @@ def parse_gd_dataset(text: str, missing: list) -> list:
 # ------------------------------------------------------------------ 저장
 
 
+# ------------------------------------------------------------------ 시장조사 지수 (Ornn · Silicon Data · Compute Desk)
+# 모두 미국 동부 날짜 기준. 공급사 정가와 섞이지 않게 kind를 index_* 로 둔다.
+#   Ornn          index_ondemand        온디맨드 실거래 가중 지수. 무료 공개 API(최근 3개월, 일별, 미국 동부 자정 확정)
+#   Silicon Data  index_neocloud / index_hyperscaler / index   공개 지수 페이지의 최신값(영업일 1회) + H100 네오클라우드 최근 30일
+#   Compute Desk  index_1y_reserved     1년 약정 임대가 지수. 공개 지수 페이지의 최신값(북미 영업일, 16:30 ET 산출)
+ORNN_API = "https://api.ornnai.com/api/gpu/{name}/index-history?startDate={start}&endDate={end}"
+ORNN_GPUS = {"H100 SXM": "H100", "H200": "H200", "B200": "B200", "B300": "B300", "A100 SXM4": "A100 80GB"}
+ORNN_DAYS = 95  # 무료 범위(3개월)를 통째로 받아 빠진 날을 채운다
+
+SILICONDATA = "https://www.silicondata.com/products/silicon-index"
+SD_TARGETS = [  # (페이지의 지수 이름, GPU, kind)
+    ("H100 Neo-Cloud Index", "H100", "index_neocloud"),
+    ("H100 Hyperscaler Index", "H100", "index_hyperscaler"),
+    ("H200 Index", "H200", "index"),
+    ("A100 Neo-Cloud Index", "A100 80GB", "index_neocloud"),
+    ("A100 Hyperscaler Index", "A100 80GB", "index_hyperscaler"),
+    ("B200 Index", "B200", "index"),
+    ("B300 Index", "B300", "index"),
+]
+COMPUTEDESK = {  # 지수 페이지 → GPU
+    "https://www.computedesk.com/indexes/h100": "H100",
+    "https://www.computedesk.com/indexes/h200": "H200",
+    "https://www.computedesk.com/indexes/b200": "B200",
+    "https://www.computedesk.com/indexes/b300": "B300",
+}
+MON3 = {m: i for i, m in enumerate(["jan", "feb", "mar", "apr", "may", "jun", "jul", "aug", "sep", "oct", "nov", "dec"], 1)}
+
+
+def us_date(mon: str, day: str, year: str) -> str | None:
+    mo = MON3.get(mon.lower()[:3])
+    return f"{int(year):04d}-{mo:02d}-{int(day):02d}" if mo else None
+
+
+def idx_row(gpu: str, source: str, kind: str, price: float, sdate: str, basis: str, missing: list) -> list:
+    lo, hi = GPU_RANGE[gpu]
+    if not (lo <= price <= hi):
+        missing.append(f"{source} {gpu} {kind} (범위 밖 값 {price})")
+        return []
+    return [{"week": monday(sdate), "gpu": gpu, "source": source, "kind": kind, "price": price,
+             "source_date": sdate, "date_basis": basis}]
+
+
+def fetch_ornn(now_et: datetime, missing: list, errors: dict) -> list:
+    import urllib.parse
+    import urllib.request
+    rows = []
+    start = (now_et.date() - timedelta(days=ORNN_DAYS)).isoformat()
+    end = now_et.date().isoformat()
+    for name, gpu in ORNN_GPUS.items():
+        url = ORNN_API.format(name=urllib.parse.quote(name), start=start, end=end)
+        try:
+            req = urllib.request.Request(url, headers={"User-Agent": "gpu-memory-price-tracker"})
+            with urllib.request.urlopen(req, timeout=60) as r:
+                data = json.loads(r.read().decode("utf-8"))
+        except Exception as e:  # noqa: BLE001
+            errors[f"Ornn {name}"] = f"{type(e).__name__}: {e}"[:300]
+            missing.append(f"Ornn {gpu}")
+            continue
+        got = 0
+        for d in data.get("data") or []:
+            try:
+                ts = datetime.fromisoformat(str(d["timestamp"]).replace("Z", "+00:00"))
+                price = round(float(d["index_value"]), 4)
+            except (KeyError, ValueError, TypeError):
+                continue
+            sdate = ts.astimezone(US_ET).date().isoformat()  # 미국 동부 자정 확정 → 그 날짜
+            new = idx_row(gpu, "Ornn", "index_ondemand", price, sdate, "api_daily_settle", missing)
+            rows += new
+            got += len(new)
+        if not got:
+            missing.append(f"Ornn {gpu} (데이터 없음)")
+    return rows
+
+
+def parse_silicondata(text: str, missing: list) -> list:
+    rows = []
+    m = re.search(r"as of\s+([A-Za-z]{3,9})\.?\s+(\d{1,2}),\s*(\d{4})", text, re.I)
+    sdate = us_date(*m.groups()) if m else None
+    if not sdate:
+        missing.append("Silicon Data 기준일(As of) 없음")
+        return rows
+    for name, gpu, kind in SD_TARGETS:
+        pm = re.search(re.escape(name) + r"[\s\S]{0,80}?\$\s*" + NUM, text)
+        if not pm:
+            missing.append(f"Silicon Data {name}")
+            continue
+        rows += idx_row(gpu, "Silicon Data", kind, to_num(pm.group(1)), sdate, "page_as_of", missing)
+    # H100 네오클라우드는 페이지에 최근 30일 일별 값 표가 있다 → 그대로 소급 기록
+    for dm in re.finditer(r"(?m)^\s*\|?\s*([A-Z][a-z]{2})\s+(\d{1,2}),\s*(\d{4})\s*\|?\s+(\d+\.\d+)\s*\|?\s*$", text):
+        d = us_date(dm.group(1), dm.group(2), dm.group(3))
+        if d and d < sdate:  # 최신일 값은 위에서 이미 넣었다
+            rows += idx_row("H100", "Silicon Data", "index_neocloud", float(dm.group(4)), d, "page_daily_table", missing)
+    return rows
+
+
+def parse_computedesk(url: str, text: str, missing: list) -> list:
+    gpu = COMPUTEDESK[url]
+    tag = gpu.replace(" ", "")
+    dm = re.search(r"Last updated\s+([A-Za-z]{3,9})\.?\s+(\d{1,2}),\s*(\d{4})", text, re.I)
+    pm = re.search(rf"DESK{tag}[\s\S]{{0,40}}?\$\s*{NUM}", text)
+    sdate = us_date(*dm.groups()) if dm else None
+    if not (pm and sdate):
+        missing.append(f"Compute Desk {gpu}" + ("" if pm else " (가격 없음)") + ("" if sdate else " (갱신일 없음)"))
+        return []
+    return idx_row(gpu, "Compute Desk", "index_1y_reserved", to_num(pm.group(1)), sdate, "page_last_updated", missing)
+
+
 def merge(path: Path, new_rows: list, keys: tuple) -> int:
     """같은 키(주 + 품목)의 행만 새 값으로 바꾼다. 이번 실행에서 못 가져온 품목은 기존 행을 그대로 둔다."""
     old = json.loads(path.read_text(encoding="utf-8")) if path.exists() else []
@@ -453,7 +563,7 @@ def main() -> int:
     now = datetime.now(KST)
     week = (now.date() - timedelta(days=now.weekday())).isoformat()
 
-    urls = list(GPU_TARGETS) + list(MEM_TARGETS)
+    urls = list(GPU_TARGETS) + list(MEM_TARGETS) + [SILICONDATA] + list(COMPUTEDESK)
     texts, errors = fetch_texts(urls)
     if args.dump_text:
         dbg = out / "_debug"
@@ -499,6 +609,18 @@ def main() -> int:
     except Exception as e:  # noqa: BLE001
         errors["GetDeploying 데이터셋"] = f"{type(e).__name__}: {e}"[:300]
         missing.append("GetDeploying 데이터셋 전체")
+
+    # 시장조사 지수
+    gpu_rows += fetch_ornn(datetime.now(US_ET), missing, errors)
+    if SILICONDATA in texts:
+        gpu_rows += parse_silicondata(texts[SILICONDATA], missing)
+    else:
+        missing.append("Silicon Data 페이지 전체")
+    for u in COMPUTEDESK:
+        if u in texts:
+            gpu_rows += parse_computedesk(u, texts[u], missing)
+        else:
+            missing.append(f"Compute Desk 페이지 전체 ({u.rsplit('/', 1)[-1]})")
 
     n_gpu = merge(out / "gpu_prices.json", gpu_rows, ("week", "gpu", "source", "kind"))
     n_mem = merge(out / "memory_prices.json", mem_rows, ("week", "item"))
