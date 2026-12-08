@@ -1,19 +1,13 @@
 {
- "run_at": "2026-12-07T10:21:42+09:00",
+ "run_at": "2026-12-08T15:29:53+09:00",
  "week": "2026-12-07",
- "gpu_rows": 30,
+ "gpu_rows": 549,
  "memory_rows": 9,
- "history_rows_today": 39,
+ "history_rows_today": 558,
  "missing": [
   "Lambda A100 80GB"
  ],
- "stale": [
-  "DDR5 RDIMM 32GB 4800/5600 (기준일 2026-11-23)",
-  "GDDR5 8Gb (기준일 2026-11-23)",
-  "SLC 2Gb 256MBx8 (기준일 2026-11-23)",
-  "MLC 64Gb 8GBx8 (기준일 2026-11-23)",
-  "512Gb TLC (기준일 2026-11-23)"
- ],
+ "stale": [],
  "notes": [],
  "page_errors": {}
 }
