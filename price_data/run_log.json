@@ -1,9 +1,9 @@
 {
- "run_at": "2026-12-09T13:12:21+09:00",
+ "run_at": "2026-12-10T17:27:33+09:00",
  "week": "2026-12-07",
- "gpu_rows": 544,
+ "gpu_rows": 549,
  "memory_rows": 9,
- "history_rows_today": 553,
+ "history_rows_today": 558,
  "missing": [
   "Lambda A100 80GB"
  ],
