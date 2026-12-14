@@ -494,5 +494,61 @@
 "price": 70.625,
 "session_change_pct": -1.4,
 "source_date": "2026-12-11"
+},
+{
+"week": "2026-12-07",
+"item": "DDR5 RDIMM 32GB 4800/5600",
+"category": "모듈 현물",
+"price": 1365.0,
+"session_change_pct": -12.78,
+"source_date": "2026-12-07"
+},
+{
+"week": "2026-12-07",
+"item": "GDDR5 8Gb",
+"category": "GDDR 현물",
+"price": 12.336,
+"session_change_pct": 0.0,
+"source_date": "2026-12-07"
+},
+{
+"week": "2026-12-07",
+"item": "SLC 2Gb 256MBx8",
+"category": "NAND 현물",
+"price": 4.59,
+"session_change_pct": -0.11,
+"source_date": "2026-12-07"
+},
+{
+"week": "2026-12-07",
+"item": "MLC 64Gb 8GBx8",
+"category": "NAND 현물",
+"price": 45.087,
+"session_change_pct": 0.41,
+"source_date": "2026-12-07"
+},
+{
+"week": "2026-12-07",
+"item": "512Gb TLC",
+"category": "웨이퍼 현물",
+"price": 10.069,
+"session_change_pct": -20.46,
+"source_date": "2026-12-07"
+},
+{
+"week": "2026-12-14",
+"item": "DDR5 16Gb (2Gx8) 4800/5600",
+"category": "DRAM 현물",
+"price": 54.0,
+"session_change_pct": -1.52,
+"source_date": "2026-12-14"
+},
+{
+"week": "2026-12-14",
+"item": "DDR4 16Gb (2Gx8) 3200",
+"category": "DRAM 현물",
+"price": 69.625,
+"session_change_pct": -1.42,
+"source_date": "2026-12-14"
 }
 ]
