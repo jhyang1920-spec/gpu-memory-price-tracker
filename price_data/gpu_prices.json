@@ -2164,7 +2164,7 @@
 "gpu": "B200",
 "source": "GetDeploying",
 "kind": "market_low",
-"price": 4.695,
+"price": 4.89,
 "source_date": "2026-12-14",
 "date_basis": "dataset_weekly"
 },
@@ -2173,7 +2173,7 @@
 "gpu": "B200",
 "source": "GetDeploying",
 "kind": "market_median",
-"price": 8.2712,
+"price": 8.3075,
 "source_date": "2026-12-14",
 "date_basis": "dataset_weekly"
 },
@@ -2182,7 +2182,7 @@
 "gpu": "H100",
 "source": "GetDeploying",
 "kind": "market_low",
-"price": 1.8975,
+"price": 1.995,
 "source_date": "2026-12-14",
 "date_basis": "dataset_weekly"
 },
@@ -2191,7 +2191,7 @@
 "gpu": "H100",
 "source": "GetDeploying",
 "kind": "market_median",
-"price": 4.1472,
+"price": 4.1106,
 "source_date": "2026-12-14",
 "date_basis": "dataset_weekly"
 },
@@ -2209,7 +2209,7 @@
 "gpu": "H200",
 "source": "GetDeploying",
 "kind": "market_median",
-"price": 4.9725,
+"price": 4.99,
 "source_date": "2026-12-14",
 "date_basis": "dataset_weekly"
 },
@@ -2263,8 +2263,8 @@
 "gpu": "H100",
 "source": "Silicon Data",
 "kind": "index_neocloud",
-"price": 3.2,
-"source_date": "2026-12-15",
+"price": 3.19,
+"source_date": "2026-12-16",
 "date_basis": "page_as_of"
 },
 {
@@ -2273,7 +2273,7 @@
 "source": "Silicon Data",
 "kind": "index_hyperscaler",
 "price": 7.14,
-"source_date": "2026-12-15",
+"source_date": "2026-12-16",
 "date_basis": "page_as_of"
 },
 {
@@ -2281,8 +2281,8 @@
 "gpu": "H200",
 "source": "Silicon Data",
 "kind": "index",
-"price": 3.75,
-"source_date": "2026-12-15",
+"price": 3.7,
+"source_date": "2026-12-16",
 "date_basis": "page_as_of"
 },
 {
@@ -2291,7 +2291,7 @@
 "source": "Silicon Data",
 "kind": "index_neocloud",
 "price": 1.76,
-"source_date": "2026-12-15",
+"source_date": "2026-12-16",
 "date_basis": "page_as_of"
 },
 {
@@ -2300,7 +2300,7 @@
 "source": "Silicon Data",
 "kind": "index_hyperscaler",
 "price": 3.93,
-"source_date": "2026-12-15",
+"source_date": "2026-12-16",
 "date_basis": "page_as_of"
 },
 {
@@ -2309,7 +2309,7 @@
 "source": "Silicon Data",
 "kind": "index",
 "price": 7.55,
-"source_date": "2026-12-15",
+"source_date": "2026-12-16",
 "date_basis": "page_as_of"
 },
 {
@@ -2318,7 +2318,7 @@
 "source": "Silicon Data",
 "kind": "index",
 "price": 9.06,
-"source_date": "2026-12-15",
+"source_date": "2026-12-16",
 "date_basis": "page_as_of"
 },
 {
@@ -2326,8 +2326,8 @@
 "gpu": "H100",
 "source": "Compute Desk",
 "kind": "index_1y_reserved",
-"price": 3.0,
-"source_date": "2026-12-15",
+"price": 3.01,
+"source_date": "2026-12-16",
 "date_basis": "page_last_updated"
 },
 {
@@ -2335,8 +2335,8 @@
 "gpu": "H200",
 "source": "Compute Desk",
 "kind": "index_1y_reserved",
-"price": 3.77,
-"source_date": "2026-12-15",
+"price": 3.72,
+"source_date": "2026-12-16",
 "date_basis": "page_last_updated"
 },
 {
@@ -2344,8 +2344,8 @@
 "gpu": "B200",
 "source": "Compute Desk",
 "kind": "index_1y_reserved",
-"price": 6.4,
-"source_date": "2026-12-15",
+"price": 6.53,
+"source_date": "2026-12-16",
 "date_basis": "page_last_updated"
 },
 {
@@ -2353,8 +2353,8 @@
 "gpu": "B300",
 "source": "Compute Desk",
 "kind": "index_1y_reserved",
-"price": 8.16,
-"source_date": "2026-12-15",
+"price": 8.07,
+"source_date": "2026-12-16",
 "date_basis": "page_last_updated"
 }
 ]
