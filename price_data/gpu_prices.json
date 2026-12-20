@@ -2111,7 +2111,7 @@
 "source": "Lambda",
 "kind": "list",
 "price": 7.79,
-"source_date": "2026-12-19",
+"source_date": "2026-12-20",
 "date_basis": "collected_us_et"
 },
 {
@@ -2120,7 +2120,7 @@
 "source": "Lambda",
 "kind": "list",
 "price": 4.69,
-"source_date": "2026-12-19",
+"source_date": "2026-12-20",
 "date_basis": "collected_us_et"
 },
 {
@@ -2129,7 +2129,7 @@
 "source": "CoreWeave",
 "kind": "list",
 "price": 14.38,
-"source_date": "2026-12-19",
+"source_date": "2026-12-20",
 "date_basis": "collected_us_et"
 },
 {
@@ -2138,7 +2138,7 @@
 "source": "CoreWeave",
 "kind": "list",
 "price": 8.14,
-"source_date": "2026-12-19",
+"source_date": "2026-12-20",
 "date_basis": "collected_us_et"
 },
 {
@@ -2147,7 +2147,7 @@
 "source": "CoreWeave",
 "kind": "list",
 "price": 8.07,
-"source_date": "2026-12-19",
+"source_date": "2026-12-20",
 "date_basis": "collected_us_et"
 },
 {
@@ -2156,7 +2156,7 @@
 "source": "CoreWeave",
 "kind": "list",
 "price": 4.24,
-"source_date": "2026-12-19",
+"source_date": "2026-12-20",
 "date_basis": "collected_us_et"
 },
 {
@@ -2173,7 +2173,7 @@
 "gpu": "B200",
 "source": "GetDeploying",
 "kind": "market_median",
-"price": 8.6275,
+"price": 8.625,
 "source_date": "2026-12-14",
 "date_basis": "dataset_weekly"
 },
@@ -2191,7 +2191,7 @@
 "gpu": "H100",
 "source": "GetDeploying",
 "kind": "market_median",
-"price": 4.1053,
+"price": 4.1,
 "source_date": "2026-12-14",
 "date_basis": "dataset_weekly"
 },
@@ -2209,7 +2209,7 @@
 "gpu": "H200",
 "source": "GetDeploying",
 "kind": "market_median",
-"price": 4.995,
+"price": 5.0,
 "source_date": "2026-12-14",
 "date_basis": "dataset_weekly"
 },
@@ -2218,8 +2218,8 @@
 "gpu": "H100",
 "source": "Ornn",
 "kind": "index_ondemand",
-"price": 2.52,
-"source_date": "2026-12-18",
+"price": 2.62,
+"source_date": "2026-12-19",
 "date_basis": "api_daily_settle"
 },
 {
@@ -2227,8 +2227,8 @@
 "gpu": "H200",
 "source": "Ornn",
 "kind": "index_ondemand",
-"price": 4.94,
-"source_date": "2026-12-18",
+"price": 5.0,
+"source_date": "2026-12-19",
 "date_basis": "api_daily_settle"
 },
 {
@@ -2236,8 +2236,8 @@
 "gpu": "B200",
 "source": "Ornn",
 "kind": "index_ondemand",
-"price": 8.13,
-"source_date": "2026-12-18",
+"price": 7.98,
+"source_date": "2026-12-19",
 "date_basis": "api_daily_settle"
 },
 {
@@ -2245,8 +2245,8 @@
 "gpu": "B300",
 "source": "Ornn",
 "kind": "index_ondemand",
-"price": 10.21,
-"source_date": "2026-12-18",
+"price": 10.27,
+"source_date": "2026-12-19",
 "date_basis": "api_daily_settle"
 },
 {
@@ -2254,8 +2254,8 @@
 "gpu": "A100 80GB",
 "source": "Ornn",
 "kind": "index_ondemand",
-"price": 0.91,
-"source_date": "2026-12-18",
+"price": 0.85,
+"source_date": "2026-12-19",
 "date_basis": "api_daily_settle"
 },
 {
@@ -2263,8 +2263,8 @@
 "gpu": "H100",
 "source": "Silicon Data",
 "kind": "index_neocloud",
-"price": 3.18,
-"source_date": "2026-12-19",
+"price": 3.19,
+"source_date": "2026-12-20",
 "date_basis": "page_as_of"
 },
 {
@@ -2272,8 +2272,8 @@
 "gpu": "H100",
 "source": "Silicon Data",
 "kind": "index_hyperscaler",
-"price": 7.14,
-"source_date": "2026-12-19",
+"price": 7.15,
+"source_date": "2026-12-20",
 "date_basis": "page_as_of"
 },
 {
@@ -2282,7 +2282,7 @@
 "source": "Silicon Data",
 "kind": "index",
 "price": 3.69,
-"source_date": "2026-12-19",
+"source_date": "2026-12-20",
 "date_basis": "page_as_of"
 },
 {
@@ -2291,7 +2291,7 @@
 "source": "Silicon Data",
 "kind": "index_neocloud",
 "price": 1.76,
-"source_date": "2026-12-19",
+"source_date": "2026-12-20",
 "date_basis": "page_as_of"
 },
 {
@@ -2300,7 +2300,7 @@
 "source": "Silicon Data",
 "kind": "index_hyperscaler",
 "price": 3.92,
-"source_date": "2026-12-19",
+"source_date": "2026-12-20",
 "date_basis": "page_as_of"
 },
 {
@@ -2309,7 +2309,7 @@
 "source": "Silicon Data",
 "kind": "index",
 "price": 7.54,
-"source_date": "2026-12-19",
+"source_date": "2026-12-20",
 "date_basis": "page_as_of"
 },
 {
@@ -2317,8 +2317,8 @@
 "gpu": "B300",
 "source": "Silicon Data",
 "kind": "index",
-"price": 9.0,
-"source_date": "2026-12-19",
+"price": 8.97,
+"source_date": "2026-12-20",
 "date_basis": "page_as_of"
 },
 {
