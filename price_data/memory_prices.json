@@ -651,16 +651,16 @@
 "week": "2026-12-28",
 "item": "DDR5 16Gb (2Gx8) 4800/5600",
 "category": "DRAM 현물",
-"price": 49.141,
-"session_change_pct": -0.05,
-"source_date": "2026-12-29"
+"price": 48.398,
+"session_change_pct": -1.51,
+"source_date": "2026-12-30"
 },
 {
 "week": "2026-12-28",
 "item": "DDR4 16Gb (2Gx8) 3200",
 "category": "DRAM 현물",
-"price": 63.625,
-"session_change_pct": -1.36,
-"source_date": "2026-12-29"
+"price": 61.75,
+"session_change_pct": -2.95,
+"source_date": "2026-12-30"
 }
 ]
