@@ -480,6 +480,22 @@
 "source_date": "2026-11-30"
 },
 {
+"week": "2026-11-30",
+"item": "DDR5 8GB SO-DIMM",
+"category": "DRAM 고정가",
+"price": 165.0,
+"session_change_pct": 0.0,
+"source_date": "2026-11-30"
+},
+{
+"week": "2026-11-30",
+"item": "DDR4 16GB SO-DIMM",
+"category": "DRAM 고정가",
+"price": 310.0,
+"session_change_pct": 0.0,
+"source_date": "2026-11-30"
+},
+{
 "week": "2026-12-07",
 "item": "DDR5 16Gb (2Gx8) 4800/5600",
 "category": "DRAM 현물",
@@ -651,16 +667,16 @@
 "week": "2026-12-28",
 "item": "DDR5 16Gb (2Gx8) 4800/5600",
 "category": "DRAM 현물",
-"price": 48.398,
-"session_change_pct": -1.51,
-"source_date": "2026-12-30"
+"price": 47.729,
+"session_change_pct": -1.38,
+"source_date": "2026-12-31"
 },
 {
 "week": "2026-12-28",
 "item": "DDR4 16Gb (2Gx8) 3200",
 "category": "DRAM 현물",
-"price": 61.75,
-"session_change_pct": -2.95,
-"source_date": "2026-12-30"
+"price": 60.625,
+"session_change_pct": -1.82,
+"source_date": "2026-12-31"
 }
 ]
